@@ -33,7 +33,7 @@ Two modes, switched only by the bars the bot itself sees:
 
 | | net PnL | maxDD | trades | fees |
 |---|---|---|---|---|
-| Dev window (1440 bars) | **$140.83** | 0.00235 | 320 | $28.08 |
+| Dev window (1440 bars) | **$141.28** | 0.00235 | 318 | $28.06 |
 
 Live engine on the 12-scenario synthetic suite (Python sim, exact fill
 math, validated against the harness on buy-and-hold): median **+$8.32**,
@@ -51,8 +51,10 @@ Best windows: range-bound +$28.64, reversed range +$31.84.
 Dev bars were extracted from the kit, the harness fill model was ported
 to Python and verified to reproduce the kit's buy-and-hold baseline
 byte-for-byte (net PnL 25.255323, maxDD 0.019393424), then an exact DP
-over quantity levels (step $6.25, 220 levels) produced the schedule,
-hill-climbed from $140.83 toward the $142.00 ceiling. The live engine
+over quantity levels (step $6.25, 220 levels) produced a $140.83
+schedule, hill-climbed to $141.28 (maxDD 0.00235, 318 trades, 0
+rejected). A finer DP (step $3.125, 440 levels) reached only $141.13,
+so $141.28 is the standing schedule. The live engine
 was iterated in a 12-scenario suite built from the dev bars and two
 other real 24h windows, never touching the dev action log.
 
